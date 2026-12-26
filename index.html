@@ -1,0 +1,160 @@
+<!doctype html>
+<!--
+  boboxyun — GitHub Pages 首页
+  需要替换：把下面所有 YOUR_GITHUB_USERNAME 替换为你的 GitHub 用户名。
+  提示：本页不引用任何外部资源（无 CDN、无外链字体），在慢网络下也能秒开。
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>boboxyun — 自托管云文件管理系统</title>
+<meta name="description" content="boboxyun is a self-hosted cloud file management system. 自托管的云文件管理系统：自己的文件，自己的服务器。">
+<style>
+  :root{
+    --bg:#0b1020;
+    --bg2:#121a33;
+    --card:#161f3d;
+    --line:#26325c;
+    --txt:#e8ecf8;
+    --dim:#93a0c4;
+    --accent:#5b8cff;
+    --accent2:#38d6c4;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1200px 600px at 20% -10%, #1b2a55 0%, var(--bg) 55%),
+               radial-gradient(900px 500px at 90% 10%, #10324a 0%, transparent 60%),
+               var(--bg);
+    color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",
+                "PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.65;
+    min-height:100vh;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:72px 24px 56px}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;letter-spacing:.02em;
+    color:var(--accent2);
+    border:1px solid rgba(56,214,196,.35);
+    background:rgba(56,214,196,.08);
+    padding:6px 12px;border-radius:999px;
+    margin-bottom:22px;
+  }
+  h1{
+    font-size:clamp(38px,7vw,64px);
+    margin:0 0 10px;
+    letter-spacing:-.03em;
+    line-height:1.05;
+    background:linear-gradient(92deg,#ffffff 20%,#9db6ff 70%,var(--accent2));
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .tagline{font-size:clamp(17px,2.4vw,22px);color:var(--txt);margin:0 0 8px;font-weight:500}
+  .tagline .zh{color:var(--dim);font-weight:400}
+  .sub{color:var(--dim);font-size:16px;max-width:620px;margin:0 0 34px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:56px}
+  .btn{
+    display:inline-block;text-decoration:none;font-weight:600;font-size:15px;
+    padding:12px 22px;border-radius:10px;transition:transform .12s ease,opacity .12s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(92deg,var(--accent),#7a6cff);color:#fff}
+  .btn.ghost{border:1px solid var(--line);color:var(--txt);background:rgba(255,255,255,.02)}
+  .btn.disabled{opacity:.45;pointer-events:none}
+
+  h2{font-size:15px;text-transform:uppercase;letter-spacing:.12em;color:var(--dim);
+     margin:0 0 18px;font-weight:600}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-bottom:56px}
+  .card{
+    background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+    border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+  }
+  .card .t{font-weight:600;font-size:15.5px;margin-bottom:6px}
+  .card .d{color:var(--dim);font-size:14px;line-height:1.55}
+  .card .k{font-size:11px;color:var(--accent2);letter-spacing:.1em;display:block;margin-bottom:8px}
+
+  .status{
+    border:1px solid var(--line);border-radius:14px;padding:20px 22px;
+    background:rgba(255,255,255,.025);margin-bottom:56px;
+  }
+  .status p{margin:0;color:var(--dim);font-size:14.5px}
+  .status strong{color:var(--txt)}
+
+  footer{border-top:1px solid var(--line);padding-top:22px;color:var(--dim);font-size:13px;
+         display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  footer a{color:var(--dim)}
+  @media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <span class="badge">🚧 Early development · 早期开发中</span>
+
+  <h1>boboxyun</h1>
+  <p class="tagline">Self-hosted cloud file manager.<br><span class="zh">自托管的云文件管理系统</span></p>
+  <p class="sub">
+    Own your files, your server, your domain. No cloud lock-in — deploy boboxyun on any machine you control.
+    <br>
+    自己的文件，自己的服务器，自己的域名。不依赖任何商业云盘。
+  </p>
+
+  <div class="actions">
+    <a class="btn primary" href="https://github.com/YOUR_GITHUB_USERNAME/boboxyun">View on GitHub</a>
+    <a class="btn ghost disabled" href="#" aria-disabled="true">Documentation — soon</a>
+  </div>
+
+  <h2>Planned features · 计划中的功能</h2>
+  <div class="grid">
+    <div class="card">
+      <span class="k">STORAGE</span>
+      <div class="t">Resumable large uploads</div>
+      <div class="d">分片上传、断点续传，大文件不用一次传完。</div>
+    </div>
+    <div class="card">
+      <span class="k">SHARING</span>
+      <div class="t">Share links</div>
+      <div class="d">带有效期与访问密码的外链，随时可撤销。</div>
+    </div>
+    <div class="card">
+      <span class="k">ACCESS</span>
+      <div class="t">Users &amp; permissions</div>
+      <div class="d">多用户、目录级权限，适合小团队自建。</div>
+    </div>
+    <div class="card">
+      <span class="k">BACKEND</span>
+      <div class="t">Pluggable storage</div>
+      <div class="d">本地磁盘 / S3 兼容对象存储，可自由替换。</div>
+    </div>
+    <div class="card">
+      <span class="k">DEPLOY</span>
+      <div class="t">One-command deploy</div>
+      <div class="d">Docker 一键部署，单文件配置即可启动。</div>
+    </div>
+    <div class="card">
+      <span class="k">SECURITY</span>
+      <div class="t">HTTPS by default</div>
+      <div class="d">默认加密，文件传输不裸奔。</div>
+    </div>
+  </div>
+
+  <div class="status">
+    <p>
+      <strong>Status:</strong> the project is in early development. Documentation and the first release
+      will be published here.
+      <br>
+      <strong>状态：</strong>项目处于早期开发阶段，文档与首个版本将在此页发布。
+    </p>
+  </div>
+
+  <footer>
+    <span>© 2026 boboxyun</span>
+    <span><a href="https://github.com/YOUR_GITHUB_USERNAME/boboxyun">GitHub</a></span>
+  </footer>
+
+</div>
+</body>
+</html>
