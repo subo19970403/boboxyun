@@ -2,11 +2,8 @@
 
 > 自托管的云文件管理系统 · Self-hosted cloud file manager
 
-<!--
-  需要替换：把下面所有 YOUR_GITHUB_USERNAME 替换为你的 GitHub 用户名。
--->
-
 官网 / Website: <https://boboxyun.is-a.dev>
+仓库 / Repository: <https://github.com/subo19970403/boboxyun>
 
 ---
 
