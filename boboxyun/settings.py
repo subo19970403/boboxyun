@@ -39,6 +39,18 @@ ALLOWED_HOSTS = [
     if h.strip()
 ]
 
+# 反向代理 / 内网穿透时，需要信任的 Origin（否则登录 POST 会被 CSRF 拦 403）
+# 例：BOBOXYUN_CSRF_TRUSTED_ORIGINS=https://*.trycloudflare.com
+CSRF_TRUSTED_ORIGINS = [
+    o.strip()
+    for o in os.environ.get("BOBOXYUN_CSRF_TRUSTED_ORIGINS", "").split(",")
+    if o.strip()
+]
+
+# 只有明确声明「在受信任的反向代理后面」时才信任 X-Forwarded-Proto
+if _env_bool("BOBOXYUN_TRUST_PROXY", False):
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
 # SECRET_KEY 不进代码库：优先环境变量，其次本地文件，最后自动生成
 SECRET_KEY = os.environ.get("BOBOXYUN_SECRET_KEY", "").strip()
 if not SECRET_KEY:
@@ -177,5 +189,7 @@ LOGGING = {
     "root": {"handlers": ["console"], "level": "WARNING"},
     "loggers": {
         "django.request": {"handlers": ["console"], "level": "ERROR", "propagate": False},
+        # 上传过程的诊断日志（文件名 / 大小 / 实际写入字节数）
+        "files": {"handlers": ["console"], "level": "INFO", "propagate": False},
     },
 }

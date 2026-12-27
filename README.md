@@ -24,6 +24,9 @@ D:\boboxyun-venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
 
 或直接 `.\run.cmd`（会自动挑用 `D:\boboxyun-venv` 里的 Python）。
 
+📖 **完整使用手册：[使用指导.md](./使用指导.md)** —— 启动/停止、功能用法、
+环境变量、公网隧道、排障手册、常见任务速查。
+
 安全设计与完整说明见 [SERVER.md](./SERVER.md)。
 
 > ⚠️ 本仓库是 Public 且由 GitHub Pages 直接从 `main` 根目录发布：

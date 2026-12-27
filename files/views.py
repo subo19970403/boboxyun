@@ -8,6 +8,8 @@
 """
 from __future__ import annotations
 
+import logging
+
 from django.conf import settings
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
@@ -19,6 +21,8 @@ from django.utils.http import url_has_allowed_host_and_scheme, urlencode
 from django.views.decorators.http import require_http_methods, require_POST
 
 from . import storage, throttle
+
+logger = logging.getLogger("files")
 
 
 # ------------------------------------------------------------------ 登录 / 登出
@@ -75,6 +79,8 @@ def list_files(request):
 
     try:
         current = storage.safe_relative(rel).as_posix()
+        if current == ".":          # Path("").as_posix() == "." → 根目录用空串表示
+            current = ""
         dirs, items = storage.list_entries(current)
         crumbs = storage.breadcrumbs(current)
         rel = current
@@ -114,11 +120,37 @@ def upload_file(request):
         return HttpResponse("目标不是目录", status=400)
 
     uploads = request.FILES.getlist("file")
+    logger.info(
+        "upload request: path=%r content_length=%s files=%d field_names=%s",
+        rel,
+        request.META.get("CONTENT_LENGTH"),
+        len(uploads),
+        sorted(request.FILES.keys()),
+    )
     if not uploads:
+        content_length = request.META.get("CONTENT_LENGTH")
+        logger.warning("upload rejected: no file field (content_length=%s, "
+                       "request.POST huge => body likely truncated mid-upload)",
+                       content_length)
+        # 有 body 长度但解析不出文件 = 上传被中途掐断（隧道到期 / 网络断开 / 浏览器取消）
+        try:
+            body_len = int(content_length or 0)
+        except (TypeError, ValueError):
+            body_len = 0
+        if body_len > 4096:
+            return HttpResponse(
+                "上传中断：服务端收到了 %d 字节的请求体，但没有解析出完整文件"
+                "（常见原因：网络或隧道在传输途中断开）。请重试；"
+                "若使用隧道/代理，建议改用 http://127.0.0.1:8000 直连上传大文件。"
+                % body_len,
+                status=400,
+            )
         return HttpResponse("没有选择文件", status=400)
 
     max_bytes = settings.BOBOXYUN_MAX_UPLOAD_BYTES
     for upload in uploads:
+        logger.info("upload file: name=%r size=%d content_type=%r",
+                    upload.name, upload.size, getattr(upload, "content_type", None))
         if upload.size > max_bytes:
             return HttpResponse(
                 f"文件 {upload.name} 超过上限（{max_bytes // (1024 * 1024)} MB）",
@@ -131,16 +163,26 @@ def upload_file(request):
 
         # 上传流分块写入，避免整文件进内存
         destination = storage.unique_path(target_dir, filename)
+        written = 0
         try:
             with open(destination, "wb") as fh:
                 for chunk in upload.chunks():
                     fh.write(chunk)
+                    written += len(chunk)
         except OSError as exc:
             return HttpResponse(
                 f"写入失败：{exc.strerror or exc}（目标：{destination}）"
                 f" errno={exc.errno} winerror={getattr(exc, 'winerror', None)}",
                 status=500,
             )
+
+        if written != upload.size:
+            logger.warning(
+                "upload INCOMPLETE: %r -> %s wrote %d of %d bytes",
+                upload.name, destination, written, upload.size,
+            )
+        else:
+            logger.info("upload saved: %r -> %s (%d bytes)", upload.name, destination, written)
 
     return redirect(_list_url(rel))
 
