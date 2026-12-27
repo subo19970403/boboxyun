@@ -1,3 +1,29 @@
+# ============================================================
+#  ⚠️ 本仓库是 Public 且由 GitHub Pages 直接从 main/root 发布，
+#     下面这些"绝不能公开"的文件必须忽略！
+# ============================================================
+
+# 运行时生成：密钥与数据库（含密码哈希、会话）
+.secret_key
+db.sqlite3
+db.sqlite3-journal
+db.sqlite3-shm
+db.sqlite3-wal
+
+# 服务日志与 pid 文件（svc-start / svc-stop 生成）
+logs/
+
+# Python 缓存 / 虚拟环境
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# 日志 / 临时
+*.log
+*.tmp
+
 # OS
 .DS_Store
 Thumbs.db
@@ -6,8 +32,7 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Build / temp
+# 构建产物
 node_modules/
 dist/
-*.log
-*.tmp
+build/

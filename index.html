@@ -92,7 +92,7 @@
 <body>
 <div class="wrap">
 
-  <span class="badge">🚧 Early development · 早期开发中</span>
+  <span class="badge">⚙️ M1 running · 核心已可运行</span>
 
   <h1>boboxyun</h1>
   <p class="tagline">Self-hosted cloud file manager.<br><span class="zh">自托管的云文件管理系统</span></p>
@@ -107,46 +107,46 @@
     <a class="btn ghost disabled" href="#" aria-disabled="true">Documentation — soon</a>
   </div>
 
-  <h2>Planned features · 计划中的功能</h2>
+  <h2>Features &amp; roadmap · 功能与路线图</h2>
   <div class="grid">
     <div class="card">
-      <span class="k">STORAGE</span>
+      <span class="k">SHIPPED · M1</span>
+      <div class="t">Login &amp; safety</div>
+      <div class="d">单管理员登录、无注册入口、密码 bcrypt 单向哈希、登录限速、CSRF 防护。</div>
+    </div>
+    <div class="card">
+      <span class="k">SHIPPED · M1</span>
+      <div class="t">File manager</div>
+      <div class="d">上传 / 下载 / 列表 / 删除 / 新建目录，写入你的本地目录（默认 D:\BoBoxCloud）。</div>
+    </div>
+    <div class="card">
+      <span class="k">NEXT · M2</span>
       <div class="t">Resumable large uploads</div>
       <div class="d">分片上传、断点续传，大文件不用一次传完。</div>
     </div>
     <div class="card">
-      <span class="k">SHARING</span>
+      <span class="k">NEXT · M2</span>
       <div class="t">Share links</div>
       <div class="d">带有效期与访问密码的外链，随时可撤销。</div>
     </div>
     <div class="card">
-      <span class="k">ACCESS</span>
+      <span class="k">LATER · M3</span>
       <div class="t">Users &amp; permissions</div>
       <div class="d">多用户、目录级权限，适合小团队自建。</div>
     </div>
     <div class="card">
-      <span class="k">BACKEND</span>
-      <div class="t">Pluggable storage</div>
-      <div class="d">本地磁盘 / S3 兼容对象存储，可自由替换。</div>
-    </div>
-    <div class="card">
-      <span class="k">DEPLOY</span>
-      <div class="t">One-command deploy</div>
-      <div class="d">Docker 一键部署，单文件配置即可启动。</div>
-    </div>
-    <div class="card">
-      <span class="k">SECURITY</span>
-      <div class="t">HTTPS by default</div>
-      <div class="d">默认加密，文件传输不裸奔。</div>
+      <span class="k">LATER · M3</span>
+      <div class="t">Pluggable storage &amp; Docker</div>
+      <div class="d">本地磁盘 / S3 兼容对象存储；Docker 一键部署。</div>
     </div>
   </div>
 
   <div class="status">
     <p>
-      <strong>Status:</strong> the project is in early development. Documentation and the first release
-      will be published here.
+      <strong>Status:</strong> M1 is running — login-protected file management writing straight into your
+      own local directory. M2 (resumable uploads, share links) is next.
       <br>
-      <strong>状态：</strong>项目处于早期开发阶段，文档与首个版本将在此页发布。
+      <strong>状态：</strong>M1 已可运行 —— 登录保护的文件管理，文件直接落到你的本地目录。下一步是 M2（分片上传、外链分享）。
     </p>
   </div>
 
