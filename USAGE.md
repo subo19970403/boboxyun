@@ -38,7 +38,7 @@ C:\Users\小苏\Desktop\deepcode\boboxyun\      ← 仓库根（同时是 GitHub
 ├── index.html              站点主页（GitHub Pages 发布）
 ├── README.md               项目 README
 ├── SERVER.md               服务端设计与安全说明
-├── 使用指导.md             ← 本文档
+├── USAGE.md                ← 本文档
 ├── CNAME.pending           域名绑定（DNS 生效后改名 CNAME）
 ├── .nojekyll               跳过 Jekyll
 │

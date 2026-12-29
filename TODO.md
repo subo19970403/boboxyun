@@ -6,7 +6,7 @@
 
 ## 🔴 现在就能做（3 分钟）
 
-- [ ] **push 使用指导那批提交**（本地领先远程 1 个提交 `8cf5dcc`）
+- [ ] **push 那批提交**（使用指导 + 待办，已提交本地 `8cf5dcc` / `654c76c`）
 
   ```powershell
   cd C:\Users\小苏\Desktop\deepcode\boboxyun
@@ -72,8 +72,8 @@
   ```
   期望：`upload saved: 'IMG_5881.JPEG' ... (3670016 bytes)` + 文件大小 3,670,016
 
-- [ ] **把 `使用指导.md` 改成 `USAGE.md`**（英文文件名，站点链接更好看）
-  然后可以给 `index.html` 加一个「Documentation」入口
+- [ ] ~~把 `使用指导.md` 改成 `USAGE.md`~~ ✅ 已完成（改名 `USAGE.md`，避免中文文件名 404）
+  可以再给 `index.html` 加一个「Documentation」入口指向它
 
 - [ ] **serveo 隧道想活更久**：<https://console.serveo.net/ssh/keys> 注册 + 加 SSH 公钥
 
@@ -122,4 +122,4 @@ svc-start.cmd      :: 后台启动  →  http://127.0.0.1:8000/
 svc-stop.cmd       :: 停止
 ```
 
-详见 `使用指导.md`
+详见 `USAGE.md`
